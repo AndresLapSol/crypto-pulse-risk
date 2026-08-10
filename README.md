@@ -1,5 +1,7 @@
 # 📊 Crypto-Pulse Risk
 
+*[Read in English](README.en.md)*
+
 Sistema experto de análisis de riesgo cripto con **razonamiento explicable**: cada
 veredicto viene acompañado de una "Caja de Cristal" que detalla, paso a paso, qué
 señales se detectaron en el texto y cómo se llegó al resultado — nada de caja negra.
