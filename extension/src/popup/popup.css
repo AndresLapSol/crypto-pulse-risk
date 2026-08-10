@@ -1,0 +1,508 @@
+/*
+  Crypto-Pulse Risk
+  Copyright (C) 2026 Andrés Lapuente Sola
+
+  This program is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with this program. If not, see <https://www.gnu.org/licenses/>.
+*/
+
+:root {
+  --verde: #2e7d32;
+  --verde-bg: #e8f5e9;
+  --amarillo: #b26a00;
+  --amarillo-bg: #fff8e1;
+  --rojo: #c62828;
+  --rojo-bg: #fdecea;
+  --gris-borde: #d9dce1;
+  --gris-fondo: #e0e0e0;
+  --texto: #1b1f24;
+  --texto-suave: #5b6470;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Defensivo: garantiza que [hidden] siempre gane, aunque alguna clase de
+   abajo declare su propio `display` (p. ej. .aviso-pdf-permiso { display: flex }
+   tiene la misma especificidad que la regla UA [hidden] { display: none } y,
+   en un empate, gana la regla de autor — por eso hacía falta esto). */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  width: 380px;
+  max-height: 580px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 14px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  color: var(--texto);
+  background: #ffffff;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.subtitulo {
+  margin: 2px 0 12px;
+  color: var(--texto-suave);
+  font-size: 12.5px;
+}
+
+.modo-toggle {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.modo-btn {
+  flex: 1;
+  padding: 7px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--gris-borde);
+  border-radius: 6px;
+  background: #f5f6f8;
+  color: var(--texto-suave);
+  cursor: pointer;
+}
+
+.modo-btn.activo {
+  background: #ff4b4b;
+  border-color: #ff4b4b;
+  color: white;
+}
+
+details {
+  border: 1px solid var(--gris-borde);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 12px;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.ayuda {
+  color: var(--texto-suave);
+  font-size: 12px;
+  margin: 8px 0;
+}
+
+.panel-info summary {
+  font-size: 12.5px;
+}
+
+.info-contenido {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--texto-suave);
+  line-height: 1.5;
+}
+
+.info-contenido dt {
+  font-weight: 600;
+  color: var(--texto);
+  margin-top: 6px;
+}
+
+.info-contenido dd {
+  margin: 0 0 4px;
+}
+
+.info-contenido .info-umbrales {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--gris-borde);
+}
+
+.slider-label {
+  display: block;
+  margin: 10px 0 4px;
+  font-size: 12.5px;
+}
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.slider-row input[type="range"] {
+  flex: 1;
+}
+
+.slider-row output {
+  width: 28px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--texto-suave);
+}
+
+.label-textarea {
+  display: block;
+  margin: 4px 0 4px;
+  font-weight: 600;
+}
+
+textarea {
+  width: 100%;
+  resize: vertical;
+  font-family: inherit;
+  font-size: 12.5px;
+  padding: 8px;
+  border: 1px solid var(--gris-borde);
+  border-radius: 6px;
+}
+
+.aviso {
+  font-size: 12px;
+  color: var(--texto-suave);
+  margin: 6px 0;
+}
+
+.aviso.info {
+  padding: 8px 10px;
+  background: #eef2ff;
+  border-radius: 6px;
+}
+
+.fila-estado-fuente {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-reintentar {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  line-height: 1;
+  padding: 0;
+  border: 1px solid var(--gris-borde);
+  border-radius: 50%;
+  background: #f5f6f8;
+  color: var(--texto-suave);
+  font-size: 11px;
+  cursor: pointer;
+  margin: 2px 0 8px;
+}
+
+.btn-reintentar:hover {
+  background: #e9ebef;
+}
+
+.estado-fuente {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 999px;
+  margin: 2px 0 8px;
+}
+
+.estado-fuente.buscando {
+  background: #eef2ff;
+  color: #3949ab;
+}
+
+.estado-fuente.pdf {
+  background: #ede7f6;
+  color: #5e35b1;
+}
+
+.estado-fuente.texto {
+  background: #e8f5e9;
+  color: var(--verde);
+}
+
+.estado-fuente.error {
+  background: #fdecea;
+  color: var(--rojo);
+}
+
+.aviso-pdf-permiso {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  background: #fff3e0;
+  border-radius: 6px;
+}
+
+.btn-secundario {
+  flex-shrink: 0;
+  padding: 5px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border: 1px solid #d98c00;
+  border-radius: 5px;
+  background: white;
+  color: #d98c00;
+  cursor: pointer;
+}
+
+.btn-secundario:hover {
+  background: #fff3e0;
+}
+
+.aviso-ocr-pendiente {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  background: #ede7f6;
+  border-radius: 6px;
+}
+
+.btn-ocr {
+  border-color: #5e35b1;
+  color: #5e35b1;
+}
+
+.btn-ocr:hover {
+  background: #ede7f6;
+}
+
+button#btn-analizar {
+  width: 100%;
+  margin-top: 10px;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #ff4b4b;
+  color: white;
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+button#btn-analizar:hover {
+  background: #e63e3e;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--gris-borde);
+  margin: 14px 0;
+}
+
+h2 {
+  font-size: 15px;
+  margin: 0 0 6px;
+}
+
+h3 {
+  font-size: 13px;
+  margin: 14px 0 8px;
+}
+
+.barra {
+  background: var(--gris-fondo);
+  border-radius: 6px;
+  height: 10px;
+  overflow: hidden;
+  margin: 4px 0;
+}
+
+.barra-fill {
+  height: 100%;
+  width: 0%;
+  background: #2b6cb0;
+  transition: width 0.2s ease;
+}
+
+.barra-fill.verde {
+  background: var(--verde);
+}
+
+.barra-fill.amarillo {
+  background: var(--amarillo);
+}
+
+.barra-fill.rojo {
+  background: var(--rojo);
+}
+
+.sub-barras {
+  display: flex;
+  gap: 10px;
+}
+
+.sub-barras .col {
+  flex: 1;
+  text-align: center;
+  font-size: 11.5px;
+}
+
+.col-titulo {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--texto-suave);
+}
+
+.veredicto {
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.veredicto.verde {
+  background: var(--verde-bg);
+  color: var(--verde);
+}
+
+.veredicto.amarillo {
+  background: var(--amarillo-bg);
+  color: var(--amarillo);
+}
+
+.veredicto.rojo {
+  background: var(--rojo-bg);
+  color: var(--rojo);
+}
+
+#bitacora-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
+#bitacora-list li {
+  margin-bottom: 4px;
+}
+
+/* Categoría sin ninguna señal detectada (ni a favor ni en contra): se
+   remarca aparte para no confundirla con una categoría ya evaluada. */
+#bitacora-list li.bitacora-sin-dato {
+  list-style: none;
+  margin-left: -18px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  background: var(--amarillo-bg);
+  color: var(--amarillo);
+  font-weight: 600;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #1b1f24;
+    color: #f0f2f5;
+  }
+
+  details,
+  textarea {
+    border-color: #3a3f47;
+    background: #22262c;
+    color: #f0f2f5;
+  }
+
+  .modo-btn {
+    background: #22262c;
+    border-color: #3a3f47;
+    color: #c7cdd6;
+  }
+
+  .modo-btn.activo {
+    background: #ff4b4b;
+    border-color: #ff4b4b;
+    color: white;
+  }
+
+  .aviso.info {
+    background: #26314a;
+  }
+
+  .estado-fuente.buscando {
+    background: #26314a;
+    color: #a9b6f5;
+  }
+
+  .estado-fuente.pdf {
+    background: #362a52;
+    color: #c9a8f5;
+  }
+
+  .estado-fuente.texto {
+    background: #1e3a24;
+    color: #7fd490;
+  }
+
+  .estado-fuente.error {
+    background: #3a1f1f;
+    color: #f19a9a;
+  }
+
+  .aviso-pdf-permiso {
+    background: #3a2c1a;
+  }
+
+  .btn-secundario {
+    background: #22262c;
+    border-color: #d98c00;
+    color: #f0b64c;
+  }
+
+  .aviso-ocr-pendiente {
+    background: #362a52;
+  }
+
+  .btn-ocr {
+    background: #22262c;
+    border-color: #b39ddb;
+    color: #c9a8f5;
+  }
+
+  .btn-ocr:hover {
+    background: #362a52;
+  }
+
+  .btn-reintentar {
+    background: #22262c;
+    border-color: #3a3f47;
+    color: #c7cdd6;
+  }
+
+  .btn-reintentar:hover {
+    background: #2c3138;
+  }
+
+  .barra {
+    background: #3a3f47;
+  }
+
+  .info-contenido dt {
+    color: #f0f2f5;
+  }
+
+  .info-contenido .info-umbrales {
+    border-top-color: #3a3f47;
+  }
+
+  hr {
+    border-top-color: #3a3f47;
+  }
+}

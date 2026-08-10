@@ -1,0 +1,167 @@
+<!--
+  Crypto-Pulse Risk
+  Copyright (C) 2026 Andrés Lapuente Sola
+
+  This program is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with this program. If not, see <https://www.gnu.org/licenses/>.
+-->
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Crypto-Pulse Risk</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <h1>📊 Crypto-Pulse</h1>
+    <p class="subtitulo" id="subtitulo-modo">Analista de Riesgo Cripto Transparente</p>
+  </header>
+
+  <div id="modo-toggle" class="modo-toggle" role="group" aria-label="Modo de análisis">
+    <button type="button" id="btn-modo-proyecto" class="modo-btn activo" data-modo="proyecto">
+      🆕 Nuevo Proyecto
+    </button>
+    <button type="button" id="btn-modo-mercado" class="modo-btn" data-modo="mercado">
+      📈 Noticia de Mercado
+    </button>
+  </div>
+  <p id="aviso-modo-auto" class="aviso" hidden></p>
+
+  <details id="panel-info" class="panel-info">
+    <summary>ℹ️ ¿Qué significa cada porcentaje?</summary>
+    <div id="info-contenido" class="info-contenido"></div>
+  </details>
+
+  <details id="panel-experto-proyecto" class="panel-experto">
+    <summary>⚙️ Panel de Experto — Nuevo Proyecto</summary>
+    <p class="ayuda">Ajusta el peso (importancia) de cada variable en el Motor de Inferencia.</p>
+
+    <label class="slider-label">
+      Importancia: Equipo
+      <span class="slider-row">
+        <input type="range" id="slider-equipo" min="0" max="100" value="40" />
+        <output id="val-equipo">40</output>
+      </span>
+    </label>
+
+    <label class="slider-label">
+      Importancia: Seguridad
+      <span class="slider-row">
+        <input type="range" id="slider-seguridad" min="0" max="100" value="40" />
+        <output id="val-seguridad">40</output>
+      </span>
+    </label>
+
+    <label class="slider-label">
+      Importancia: Mercado
+      <span class="slider-row">
+        <input type="range" id="slider-mercado" min="0" max="100" value="20" />
+        <output id="val-mercado">20</output>
+      </span>
+    </label>
+  </details>
+
+  <details id="panel-experto-mercado" class="panel-experto" hidden>
+    <summary>⚙️ Panel de Experto — Noticia de Mercado</summary>
+    <p class="ayuda">Ajusta el peso (importancia) de cada variable en el riesgo de caída.</p>
+
+    <label class="slider-label">
+      Importancia: Regulatorio
+      <span class="slider-row">
+        <input type="range" id="slider-regulatorio" min="0" max="100" value="30" />
+        <output id="val-regulatorio">30</output>
+      </span>
+    </label>
+
+    <label class="slider-label">
+      Importancia: Seguridad
+      <span class="slider-row">
+        <input type="range" id="slider-seguridad-mercado" min="0" max="100" value="30" />
+        <output id="val-seguridad-mercado">30</output>
+      </span>
+    </label>
+
+    <label class="slider-label">
+      Importancia: Sentimiento
+      <span class="slider-row">
+        <input type="range" id="slider-sentimiento" min="0" max="100" value="40" />
+        <output id="val-sentimiento">40</output>
+      </span>
+    </label>
+  </details>
+
+  <div class="fila-estado-fuente">
+    <p id="estado-fuente" class="estado-fuente" hidden></p>
+    <button id="btn-reintentar" type="button" class="btn-reintentar" title="Reintentar detección automática">🔄</button>
+  </div>
+  <div id="aviso-pdf-permiso" class="aviso aviso-pdf-permiso" hidden>
+    <span id="texto-pdf-permiso"></span>
+    <button id="btn-permitir-pdf" type="button" class="btn-secundario">Permitir acceso</button>
+  </div>
+  <div id="aviso-ocr-pendiente" class="aviso aviso-ocr-pendiente" hidden>
+    <span id="texto-ocr-pendiente"></span>
+    <button id="btn-intentar-ocr" type="button" class="btn-secundario btn-ocr">🔍 Intentar con OCR</button>
+  </div>
+
+  <label for="texto-input" class="label-textarea">Información del proyecto o noticia:</label>
+  <textarea
+    id="texto-input"
+    rows="6"
+    placeholder="Ej: El creador opera bajo un pseudónimo... o bien: El precio de la moneda cae tras una demanda regulatoria..."
+  ></textarea>
+
+  <button id="btn-analizar" type="button">Analizar Riesgo</button>
+  <p id="estado-carga" class="aviso" hidden>Procesando inferencias lógicas...</p>
+
+  <section id="resultado" hidden>
+    <hr />
+    <h2 id="titulo-resultado">Resultado Global</h2>
+    <p>Nivel de Peligro Total: <strong><span id="porcentaje-total"></span>%</strong></p>
+    <div class="barra"><div id="barra-total" class="barra-fill"></div></div>
+
+    <h3>🔍 Desglose de Riesgos Individuales</h3>
+    <div class="sub-barras">
+      <div class="col">
+        <span class="col-titulo" id="titulo-col-1">👤 Equipo</span>
+        <div class="barra"><div id="barra-col-1" class="barra-fill"></div></div>
+        <span><span id="pct-col-1"></span>%</span>
+      </div>
+      <div class="col">
+        <span class="col-titulo" id="titulo-col-2">🛡️ Seguridad</span>
+        <div class="barra"><div id="barra-col-2" class="barra-fill"></div></div>
+        <span><span id="pct-col-2"></span>%</span>
+      </div>
+      <div class="col">
+        <span class="col-titulo" id="titulo-col-3">📉 Mercado</span>
+        <div class="barra"><div id="barra-col-3" class="barra-fill"></div></div>
+        <span><span id="pct-col-3"></span>%</span>
+      </div>
+    </div>
+
+    <hr />
+    <div id="veredicto" class="veredicto"></div>
+
+    <details id="caja-cristal" open>
+      <summary>Ver Razonamiento Lógico (Caja de Cristal)</summary>
+      <ul id="bitacora-list"></ul>
+    </details>
+  </section>
+
+  <p id="sin-resultado" class="aviso info" hidden>
+    ℹ️ El sistema no ha detectado palabras clave de riesgo en el texto proporcionado.
+  </p>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

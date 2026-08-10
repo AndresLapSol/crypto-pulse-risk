@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Crypto-Pulse Risk",
+  "version": "1.3.1",
+  "description": "Analista de riesgo cripto transparente: detecta señales de opacidad, inseguridad técnica y volatilidad en el texto (o PDF, incluso con OCR) de la pestaña activa.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "Crypto-Pulse Risk",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "permissions": ["activeTab", "scripting", "storage", "webNavigation"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "crypto-pulse-risk@azabacheingenieria.es",
+      "strict_min_version": "109.0"
+    }
+  }
+}

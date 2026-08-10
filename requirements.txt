@@ -1,0 +1,7 @@
+# Dependencias del prototipo original en Streamlit (app.py + crypto_riesgos.py).
+# La extensión de navegador (extension/) no depende de Python: es JS puro y
+# no necesita este archivo.
+streamlit==1.57.0
+experta==1.9.4
+frozendict==1.2
+schema==0.6.7

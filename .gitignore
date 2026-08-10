@@ -1,0 +1,22 @@
+# --- Python (prototipo Streamlit original) ---
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# --- Editor / IDE ---
+.idea/
+.vscode/
+
+# --- Sistema operativo ---
+.DS_Store
+Thumbs.db
+
+# --- Node (si en algún momento se añade tooling con node_modules) ---
+node_modules/
+
+# --- Empaquetado de la extensión ---
+*.zip
+*.crx
+*.xpi
