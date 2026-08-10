@@ -88,19 +88,36 @@ never visually confused with "everything is fine."
 
 ### Installation (developer mode)
 
+Not published on any extension store yet, so it's installed in "developer mode" —
+just as fast, a couple extra clicks.
+
+**0. Get the code:**
+
+```bash
+git clone https://github.com/AndresLapSol/crypto-pulse-risk.git
+```
+
+(or, without git, the green "Code" → "Download ZIP" button on GitHub and unzip it).
+No `npm install` or build step required: it's vanilla JavaScript loaded as native ES
+modules directly by the browser.
+
 **Chrome / Edge / Brave / Opera:**
 
 1. Go to `chrome://extensions` (or the browser's equivalent).
-2. Enable "Developer mode".
-3. "Load unpacked" → select the [`extension/`](extension/) folder.
+2. Enable "Developer mode" (top right).
+3. "Load unpacked" → select the `extension/` folder inside what you just
+   cloned/unzipped.
+4. The 📊 icon shows up in the toolbar — open it on any page or PDF to analyze it.
 
 **Firefox (≥ 109):**
 
 1. Go to `about:debugging#/runtime/this-firefox`.
-2. "Load Temporary Add-on…" → select [`extension/manifest.json`](extension/manifest.json).
+2. "Load Temporary Add-on…" → select `extension/manifest.json`.
 
-No `npm install` or build step required: it's vanilla JavaScript loaded as native ES
-modules directly by the browser.
+> On Firefox, the temporary add-on uninstalls itself when the browser closes
+> (a Firefox limitation for unsigned extensions) — you'll need to repeat the step
+> above each session. On Chrome/Edge/Brave/Opera it stays installed until you
+> remove it.
 
 ### Code structure
 

@@ -87,19 +87,37 @@ nunca se confunda visualmente con "todo está bien".
 
 ### Instalación (modo desarrollador)
 
+Todavía no está publicada en ninguna tienda de extensiones, así que se instala en
+"modo desarrollador" — es igual de rápido, solo un par de clics más.
+
+**0. Consigue el código:**
+
+```bash
+git clone https://github.com/AndresLapSol/crypto-pulse-risk.git
+```
+
+(o, si no usas git, botón verde "Code" → "Download ZIP" en GitHub y descomprímelo).
+No requiere `npm install` ni proceso de build: es JavaScript vanilla cargado como
+módulos ES nativos directamente por el navegador.
+
 **Chrome / Edge / Brave / Opera:**
 
 1. Ve a `chrome://extensions` (o el equivalente del navegador).
-2. Activa "Modo de desarrollador".
-3. "Cargar descomprimida" → selecciona la carpeta [`extension/`](extension/).
+2. Activa "Modo de desarrollador" (arriba a la derecha).
+3. "Cargar descomprimida" → selecciona la carpeta `extension/` dentro de lo que
+   acabas de clonar/descomprimir.
+4. El icono 📊 aparece en la barra de herramientas — ábrelo sobre cualquier página o
+   PDF para analizarlo.
 
 **Firefox (≥ 109):**
 
 1. Ve a `about:debugging#/runtime/this-firefox`.
-2. "Cargar complemento temporal…" → selecciona [`extension/manifest.json`](extension/manifest.json).
+2. "Cargar complemento temporal…" → selecciona `extension/manifest.json`.
 
-No requiere `npm install` ni proceso de build: es JavaScript vanilla cargado como
-módulos ES nativos directamente por el navegador.
+> En Firefox, el complemento temporal se desinstala solo al cerrar el navegador
+> (limitación de Firefox para extensiones sin firmar) — hay que repetir el paso
+> anterior en cada sesión. En Chrome/Edge/Brave/Opera es permanente hasta que la
+> quites tú.
 
 ### Estructura del código
 
